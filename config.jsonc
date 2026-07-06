@@ -146,7 +146,7 @@
         {
             "type": "uptime",
             "key": "│ │ 󰔛 {$4}Uptime    {$5}❯ \u001b[s",
-            "format": "{formatted}{$3}"
+            "format": "{2}h {3}m {$3}"
         },
         {
             "type": "localip",

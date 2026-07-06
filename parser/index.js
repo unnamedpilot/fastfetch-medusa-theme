@@ -14,7 +14,6 @@ async function processBanner() {
 
     const modules = [];
 
-    // Lee el archivo línea por línea conservando todos los espacios iniciales
     for await (const line of rl) {
       modules.push({
         type: "custom",
@@ -24,7 +23,6 @@ async function processBanner() {
 
     const jsonOutput = { modules };
 
-    // Escribe el resultado con indentación de 2 espacios para mayor legibilidad
     fs.writeFileSync(outputFile, JSON.stringify(jsonOutput, null, 2));
     console.log(`✅ Archivo procesado con éxito. Revisa el archivo '${outputFile}'`);
     

@@ -1,0 +1,173 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    // Logo va desactivado: el letterhead MEDUSA + el titulo + todo el cuadro HUD
+    // se imprimen como modulos "custom" literales mas abajo, para que todo quede
+    // en UNA sola columna centrada (como tu sketch) y no en el layout clasico
+    // logo-a-la-izquierda + info-a-la-derecha.
+    "logo": {
+        "type": "file",
+        "source": "/home/alverth/.config/fastfetch/ascii-art.txt",
+        "color": {
+            "1": "38;5;208",      // naranja (256 colores) — mismo tono que usamos en el resto del HUD
+            "2": "white"          // los nombres normales siguen funcionando donde los quieras
+        }
+    },
+    "display": {
+        "color": {
+            "keys": "bright_white"
+        },
+        "separator": "",   // OBLIGATORIO: key y format deben quedar pegados, sin espacio
+        "constants": [
+            "───────────────────────────────────────────────────────────",                            // {$1} borde EXTERIOR horizontal (59 guiones)
+            "───────────────────────────────────────────────────────",                            // {$2} borde INTERIOR horizontal (55 guiones)
+            "\u001b[u\u001b[40C\u2502 \u2502\u001b[61D", // {$3} EL TRUCO: restaura cursor -> salta a la
+                                                          //      columna 58 -> estampa borde interior
+                                                          //      + espacio + borde exterior -> resetea la linea
+            "\u001b[38;5;208m",                          // {$4} NARANJA real (ANSI crudo, invisible en pantalla).
+                                                          //      Cambia solo el numero 208 para retocar el tono.
+            "\u001b[39m"                                 // {$5} reset al color de texto por defecto (ANSI crudo)
+        ],
+        "brightColor": true
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "key": "    ███╗   ███╗███████╗██████╗ ██╗   ██╗███████╗ █████╗",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "key": "    ████╗ ████║██╔════╝██╔══██╗██║   ██║██╔════╝██╔══██╗",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "key": "    ██╔████╔██║█████╗  ██║  ██║██║   ██║███████╗███████║",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "key": "    ██║╚██╔╝██║██╔══╝  ██║  ██║██║   ██║╚════██║██╔══██║",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "key": "    ██║ ╚═╝ ██║███████╗██████╔╝╚██████╔╝███████║██║  ██║",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "key": "    ╚═╝     ╚═╝╚══════╝╚═════╝  ╚═════╝ ╚══════╝╚═╝  ╚═╝",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "key": "        {#130}░░░{#166}▒▒▒▒{#208}▓▓▓▓▓{#214}██████████████████{#208}▓▓▓▓▓{#166}▒▒▒▒{#130}░░░{#default}      ",
+            "format": ""
+        },
+        "break",
+        {
+            "type": "custom",
+            "key": "                 {$4}▶{$5} WORKSTATION CODE HERA {$4}◀{$5} ",
+            "format": ""
+        },
+        {
+            "type": "custom",
+            "key": "┌{$1}┐",
+            "format": ""  // borde superior exterior
+        },
+        {
+            "type": "custom",
+            "key": "│ ┌{$2}┐ │",
+            "format": ""  // borde superior interior
+        },
+        {
+            "type": "os",
+            "key": "│ │ 󰣇 {$4}OS        {$5}❯ \u001b[s",
+            "format": "{name} {version} {arch}{$3}"
+        },
+        {
+            "type": "kernel",
+            "key": "│ │ 󰌢 {$4}Kernel    {$5}❯ \u001b[s",
+            "format": "{sysname} {release}{$3}"
+        },
+        {
+            "type": "shell",
+            "key": "│ │ 󰆍 {$4}Shell     {$5}❯ \u001b[s",
+            "format": "{exe-name} {version}{$3}"
+        },
+        {
+            "type": "terminal",
+            "key": "│ │ 󰍛 {$4}Terminal  {$5}❯ \u001b[s",
+            "format": "{exe-name} {version}{$3}"
+        },
+        {
+            "type": "wm",
+            "key": "│ │ 󰖲 {$4}WM        {$5}❯ \u001b[s",
+            "format": "{pretty-name} ({protocol-name}){$3}"
+        },
+        {
+            "type": "custom",
+            "key": "│ ├{$2}┤ │",
+            "format": ""  // divisor
+        },
+        {
+            "type": "cpu",
+            "key": "│ │ 󰻠 {$4}CPU       {$5}❯ \u001b[s",
+            "format": "{name} ({cores-physical}) @ {freq-max}{$3}",
+            "showPeCoreCount": false
+        },
+        {
+            "type": "gpu",
+            "key": "│ │ 󰢮 {$4}GPU       {$5}❯ \u001b[s",
+            "format": "{name} [{type}]{$3}"
+        },
+        {
+            "type": "memory",
+            "key": "│ │ 󰘚 {$4}Memory    {$5}❯ \u001b[s",
+            "format": "{used} / {total} ({percentage}%){$3}"
+        },
+        {
+            "type": "disk",
+            "key": "│ │ 󰋊 {$4}Disk      {$5}❯ \u001b[s",
+            "format": "{size-used} / {size-total} ({size-percentage}%) - {filesystem}{$3}"
+        },
+        {
+            "type": "custom",
+            "key": "│ ├{$2}┤ │",
+            "format": ""  // divisor
+        },
+        {
+            "type": "packages",
+            "key": "│ │ 󰏖 {$4}Packages  {$5}❯ \u001b[s",
+            "format": "{dpkg} (dpkg), {flatpak-system} (flatpak){$3}"
+        },
+        {
+            "type": "uptime",
+            "key": "│ │ 󰔛 {$4}Uptime    {$5}❯ \u001b[s",
+            "format": "{formatted}{$3}"
+        },
+        {
+            "type": "localip",
+            "key": "│ │ 󰩠 {$4}Local IP  {$5}❯ \u001b[s",
+            "format": "{ipv4}{$3}"
+        },
+        {
+            "type": "custom",
+            "key": "│ └{$2}┘ │",
+            "format": ""  // borde inferior interior
+        },
+        {
+            "type": "custom",
+            "key": "│               {#38;5;226}󰮯{#default}  • • •  {#38;5;196}󰊠{#default}  {#38;5;213}󰊠{#default}  {#38;5;51}󰊠{#default}  {#38;5;208}󰊠{#default}  {#38;5;33}󰊠{#default}  {#38;5;46}󰊠{#default}                  │",
+            "format": ""  // footer decorativo
+        },
+        {
+            "type": "custom",
+            "key": "└{$1}┘",
+            "format": ""  // borde inferior exterior
+        },
+        "break"
+    ]
+}
